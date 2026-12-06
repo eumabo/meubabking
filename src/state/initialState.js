@@ -1,0 +1,77 @@
+const sampleNames = [
+  "Ana Clara Martins",
+  "João Pedro Oliveira",
+  "Mariana Souza Costa",
+  "Lucas Henrique Almeida",
+  "Beatriz Santos Lima",
+  "Gabriel Ferreira Rocha",
+  "Camila Rodrigues Alves",
+  "Rafael Carvalho Mendes",
+  "Juliana Ribeiro Gomes",
+  "Pedro Augusto Barros",
+  "Larissa Nunes Cardoso",
+  "Matheus Pereira Silva",
+  "Isabela Castro Moreira",
+  "Bruno Araújo Teixeira",
+  "Letícia Fernandes Dias",
+  "Felipe Barbosa Cunha",
+  "Amanda Lopes Batista",
+  "Thiago Monteiro Freitas",
+  "Vitória Correia Melo",
+  "Gustavo Martins Reis",
+  "Eduarda Carvalho Pinto",
+  "Leonardo Souza Campos",
+  "Bianca Lima Duarte",
+  "Diego Alves Machado",
+  "Sofia Ribeiro Andrade",
+  "André Luiz Costa",
+  "Manuela Gomes Rocha",
+  "Caio Henrique Nascimento",
+  "Natália Mendes Vieira",
+  "Enzo Gabriel Tavares",
+];
+const sampleAmounts = [
+  2050, 4590, 12800, 3500, 87500, 2199, 15000, 300000, 6890, 4200, 9950, 120000,
+  2500, 3180, 76000, 2190, 5400, 23500, 8900, 150000, 2000, 6800, 45000, 2200,
+  13500, 9800, 275000, 3900, 64000, 20500,
+];
+const illustrativeTransactions = sampleNames.map((name, index) => {
+  const date = new Date();
+  date.setDate(date.getDate() - (index % 28));
+  return {
+    id: `Banco-Santander-${String(index + 1).padStart(2, "0")}`,
+    date: date.toISOString().slice(0, 10),
+    title: "Pix enviado",
+    sub: name,
+    amount: -sampleAmounts[index],
+    illustrative: true,
+  };
+});
+
+export const initialState = () => ({
+  hide: false,
+  investHidden: true,
+  benefitClosed: false,
+  balance: 0,
+  limit: 0,
+  savings: 0,
+  invested: 0,
+  lastUpdate: Date.now(),
+  account: null,
+  card: {
+    active: false,
+    last4: "",
+    limit: 0,
+    used: 0,
+    invoice: 0,
+    blocked: false,
+    due: "",
+    best: "",
+  },
+  settings: {},
+  notifications: [],
+  chat: [],
+  transactions: illustrativeTransactions,
+  future: [],
+  invoiceItems: [],
+});

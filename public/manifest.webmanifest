@@ -1,0 +1,16 @@
+{
+  "name": "Vbank",
+  "short_name": "Vbank",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#D70000",
+  "theme_color": "#D70000",
+  "icons": [
+    {
+      "src": "/bco-icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
