@@ -188,13 +188,6 @@ export default function Home() {
                 Saldo + limite{" "}
                 {state.hide ? "R$ ••••" : money(total + state.limit)}
               </div>
-              <div className="hero-updated">
-                Atualizado às{" "}
-                {new Date(state.lastUpdate).toLocaleTimeString("pt-BR", {
-                  hour: "2-digit",
-                  minute: "2-digit",
-                })}
-              </div>
               <button className="link-white" onClick={() => push("extrato")}>
                 Acessar extrato
               </button>
